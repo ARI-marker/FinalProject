@@ -1,20 +1,25 @@
+import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+import HomeScreen from './screens/HomeScreen';
+import GameScreen from './screens/GameScreen';
 
 export default function App() {
+  const [screen, setScreen] = useState('home');
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <StatusBar style="light" />
+
+      {screen === 'home' ? (
+        <HomeScreen
+          onPlay={() => setScreen('game')}
+        />
+      ) : (
+        <GameScreen
+          onBack={() => setScreen('home')}
+        />
+      )}
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
