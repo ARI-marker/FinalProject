@@ -1,21 +1,28 @@
 
 const cards = [
-  { id: 1, emoji: '🍎' },
-  { id: 2, emoji: '🍎' },
-  { id: 3, emoji: '🚀' },
-  { id: 4, emoji: '🚀' },
-  { id: 5, emoji: '⚽' },
-  { id: 6, emoji: '⚽' },
-  { id: 7, emoji: '🎮' },
-  { id: 8, emoji: '🎮' },
-  { id: 9, emoji: '🐱' },
-  { id: 10, emoji: '🐱' },
-  { id: 11, emoji: '🌟' },
-  { id: 12, emoji: '🌟' },
-  { id: 13, emoji: '🍕' },
-  { id: 14, emoji: '🍕' },
-  { id: 15, emoji: '🎧' },
-  { id: 16, emoji: '🎧' },
+  { id: 1, image: require('../assets/apple.png') },
+  { id: 2, image: require('../assets/apple.png') },
+
+  { id: 3, image: require('../assets/rocket.png') },
+  { id: 4, image: require('../assets/rocket.png') },
+
+  { id: 5, image: require('../assets/ball.png') },
+  { id: 6, image: require('../assets/ball.png') },
+
+  { id: 7, image: require('../assets/game.png') },
+  { id: 8, image: require('../assets/game.png') },
+
+  { id: 9, image: require('../assets/cat.png') },
+  { id: 10, image: require('../assets/cat.png') },
+
+  { id: 11, image: require('../assets/star.png') },
+  { id: 12, image: require('../assets/star.png') },
+
+  { id: 13, image: require('../assets/pizza.png') },
+  { id: 14, image: require('../assets/pizza.png') },
+
+  { id: 15, image: require('../assets/headphones.png') },
+  { id: 16, image: require('../assets/headphones.png') },
 ];
 
 export default cards;

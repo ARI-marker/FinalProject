@@ -2,24 +2,42 @@
 import React from 'react';
 import {
   TouchableOpacity,
-  Text,
-  StyleSheet
+  Image,
+  StyleSheet,
+  View,
+  Text
 } from 'react-native';
 
-export default function MemoryCard({ emoji, isFlipped, isMatched, onPress }) {
+export default function MemoryCard({
+  image,
+  isFlipped,
+  isMatched,
+  onPress
+}) {
+  const isOpen = isFlipped || isMatched;
+
   return (
     <TouchableOpacity
       style={[
         styles.card,
-        isFlipped || isMatched ? styles.openCard : null
+        isOpen && styles.openCard,
+        isMatched && styles.matchedCard
       ]}
       onPress={onPress}
-      activeOpacity={0.8}
+      activeOpacity={0.85}
       disabled={isMatched}
     >
-      <Text style={styles.cardText}>
-        {isFlipped || isMatched ? emoji : '?'}
-      </Text>
+      {isOpen ? (
+        <Image
+          source={image}
+          style={styles.image}
+          resizeMode="contain"
+        />
+      ) : (
+        <View style={styles.hiddenCard}>
+          <Text style={styles.question}>?</Text>
+        </View>
+      )}
     </TouchableOpacity>
   );
 }
@@ -29,19 +47,42 @@ const styles = StyleSheet.create({
     width: '22%',
     aspectRatio: 0.85,
     backgroundColor: '#8056E8',
-    borderRadius: 12,
+    borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: '#A78BFA',
+    padding: 6,
+    elevation: 5,
   },
+
   openCard: {
     backgroundColor: '#29294A',
     borderColor: '#A78BFA',
   },
-  cardText: {
-    fontSize: 30,
+
+  matchedCard: {
+    backgroundColor: '#22223D',
+    borderColor: '#6EE7B7',
+    borderWidth: 2,
+  },
+
+  image: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 10,
+  },
+
+  hiddenCard: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  question: {
     color: '#FFFFFF',
+    fontSize: 36,
     fontWeight: 'bold',
   },
 });
